@@ -1,0 +1,38 @@
+{
+  "name": "rental-mobil-website",
+  "version": "1.0.0",
+  "description": "Website rental mobil profesional dengan fitur lengkap",
+  "main": "index.html",
+  "scripts": {
+    "start": "php -S localhost:8000",
+    "dev": "php -S localhost:8000 -t .",
+    "build": "npm run minify-css && npm run minify-js",
+    "minify-css": "cleancss -o assets/css/style.min.css assets/css/style.css && cleancss -o assets/css/admin.min.css assets/css/admin.css",
+    "minify-js": "uglifyjs assets/js/script.js -o assets/js/script.min.js && uglifyjs assets/js/chatbot.js -o assets/js/chatbot.min.js && uglifyjs assets/js/admin.js -o assets/js/admin.min.js"
+  },
+  "keywords": [
+    "rental",
+    "mobil",
+    "website",
+    "php",
+    "mysql",
+    "chatbot",
+    "whatsapp",
+    "admin-panel"
+  ],
+  "author": "Rental Mobil Team",
+  "license": "MIT",
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "uglify-js": "^3.17.4"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/rental-mobil-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/rental-mobil-website/issues"
+  },
+  "homepage": "https://github.com/your-username/rental-mobil-website#readme"
+}

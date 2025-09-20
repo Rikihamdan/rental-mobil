@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Website Rental Mobil - Fitur Lengkap</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .demo-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+        }
+        
+        .demo-banner h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        
+        .demo-banner p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .demo-banner .btn {
+            background: #fbbf24;
+            color: #1f2937;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-banner .btn:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+        }
+        
+        .demo-features {
+            background: #f8fafc;
+            padding: 2rem 0;
+            margin-top: 80px;
+        }
+        
+        .demo-feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .demo-feature h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .demo-feature h3 i {
+            color: #2563eb;
+        }
+        
+        .demo-feature p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+        
+        .demo-feature ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .demo-feature li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .demo-feature li i {
+            color: #10b981;
+            font-size: 0.875rem;
+        }
+        
+        .demo-code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .demo-actions {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+        }
+        
+        .demo-actions .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #059669;
+        }
+        
+        .demo-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .demo-stat {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .demo-stat h4 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .demo-stat p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-banner {
+                padding: 0.5rem;
+            }
+            
+            .demo-banner h2 {
+                font-size: 1rem;
+            }
+            
+            .demo-banner p {
+                font-size: 0.8rem;
+            }
+            
+            .demo-banner .btn {
+                margin: 0.5rem 0 0 0;
+                display: inline-block;
+            }
+            
+            .demo-features {
+                margin-top: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Banner -->
+    <div class="demo-banner">
+        <h2>🚀 Demo Website Rental Mobil</h2>
+        <p>Lihat semua fitur dan kemampuan website rental mobil profesional</p>
+        <a href="index.html" class="btn">Lihat Website Lengkap</a>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Website Rental Mobil <span class="highlight">Profesional</span><br>
+                    dengan Fitur Lengkap
+                </h1>
+                <p class="hero-description">
+                    Demo website rental mobil dengan desain modern, katalog interaktif, 
+                    integrasi WhatsApp, chatbot AI, dan admin panel lengkap.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#features" class="btn btn-primary">
+                        <i class="fas fa-star"></i>
+                        Lihat Fitur
+                    </a>
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i>
+                        Buka Website
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="car-showcase">
+                    <i class="fas fa-car-side"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Demo Features -->
+    <section id="features" class="demo-features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Fitur Lengkap Website</h2>
+                <p class="section-description">Semua yang Anda butuhkan untuk bisnis rental mobil</p>
+            </div>
+            
+            <div class="demo-stats">
+                <div class="demo-stat">
+                    <h4>8+</h4>
+                    <p>Jenis Mobil</p>
+                </div>
+                <div class="demo-stat">
+                    <h4>100%</h4>
+                    <p>Responsive</p>
+                </div>
+                <div class="demo-stat">
+                    <h4>24/7</h4>
+                    <p>Chatbot AI</p>
+                </div>
+                <div class="demo-stat">
+                    <h4>WhatsApp</h4>
+                    <p>Integration</p>
+                </div>
+            </div>
+            
+            <div class="demo-feature">
+                <h3><i class="fas fa-palette"></i> Desain Profesional & Elegan</h3>
+                <p>Website dengan desain modern yang menarik dan profesional, menggunakan gradient background, animasi smooth, dan layout responsif yang optimal di semua perangkat.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Desain modern dengan gradient dan animasi</li>
+                    <li><i class="fas fa-check"></i> Layout responsif untuk mobile dan desktop</li>
+                    <li><i class="fas fa-check"></i> Typography yang mudah dibaca</li>
+                    <li><i class="fas fa-check"></i> Color scheme yang konsisten</li>
+                </ul>
+            </div>
+            
+            <div class="demo-feature">
+                <h3><i class="fas fa-car"></i> Katalog Mobil Interaktif</h3>
+                <p>Katalog mobil dengan filter kategori, tampilan stok real-time, modal detail, dan integrasi langsung ke WhatsApp untuk pemesanan.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Filter berdasarkan jenis mobil (MPV, Sedan, SUV, Hatchback)</li>
+                    <li><i class="fas fa-check"></i> Tampilan stok real-time</li>
+                    <li><i class="fas fa-check"></i> Modal detail dengan informasi lengkap</li>
+                    <li><i class="fas fa-check"></i> Tombol WhatsApp untuk setiap mobil</li>
+                </ul>
+            </div>
+            
+            <div class="demo-feature">
+                <h3><i class="fab fa-whatsapp"></i> Integrasi WhatsApp</h3>
+                <p>Tombol langsung ke WhatsApp dengan pesan custom untuk setiap mobil, memudahkan pelanggan untuk melakukan pemesanan.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Pesan custom untuk setiap mobil</li>
+                    <li><i class="fas fa-check"></i> Tombol WhatsApp di katalog dan detail</li>
+                    <li><i class="fas fa-check"></i> Link WhatsApp di header dan footer</li>
+                    <li><i class="fas fa-check"></i> Responsive di semua perangkat</li>
+                </ul>
+            </div>
+            
+            <div class="demo-feature">
+                <h3><i class="fas fa-robot"></i> Chatbot AI dengan Gemini API</h3>
+                <p>Chatbot cerdas yang menggunakan API Gemini dengan fallback ke database, quick reply, dan typing indicator untuk pengalaman user yang lebih baik.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Integrasi dengan Gemini API</li>
+                    <li><i class="fas fa-check"></i> Fallback ke database responses</li>
+                    <li><i class="fas fa-check"></i> Quick reply buttons</li>
+                    <li><i class="fas fa-check"></i> Typing indicator</li>
+                    <li><i class="fas fa-check"></i> Chat history di localStorage</li>
+                </ul>
+            </div>
+            
+            <div class="demo-feature">
+                <h3><i class="fas fa-cog"></i> Admin Panel Lengkap</h3>
+                <p>Dashboard admin dengan statistik real-time, manajemen mobil, riwayat chat, dan sistem login yang aman.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Dashboard dengan statistik lengkap</li>
+                    <li><i class="fas fa-check"></i> CRUD untuk manajemen mobil</li>
+                    <li><i class="fas fa-check"></i> Riwayat chat dengan export CSV</li>
+                    <li><i class="fas fa-check"></i> Sistem login yang aman</li>
+                    <li><i class="fas fa-check"></i> Filter dan search</li>
+                </ul>
+            </div>
+            
+            <div class="demo-feature">
+                <h3><i class="fas fa-database"></i> Database & API</h3>
+                <p>Database MySQL dengan 4 tabel utama, API RESTful, dan keamanan yang terjamin dengan prepared statements.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Database MySQL dengan relasi</li>
+                    <li><i class="fas fa-check"></i> API RESTful untuk chatbot</li>
+                    <li><i class="fas fa-check"></i> SQL injection prevention</li>
+                    <li><i class="fas fa-check"></i> XSS protection</li>
+                    <li><i class="fas fa-check"></i> Error handling yang baik</li>
+                </ul>
+            </div>
+            
+            <div class="demo-feature">
+                <h3><i class="fas fa-mobile-alt"></i> Responsive Design</h3>
+                <p>Website yang optimal di semua perangkat dengan mobile-first approach dan breakpoints yang tepat.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Mobile-first design</li>
+                    <li><i class="fas fa-check"></i> Breakpoints untuk tablet dan desktop</li>
+                    <li><i class="fas fa-check"></i> Touch-friendly interface</li>
+                    <li><i class="fas fa-check"></i> Fast loading di mobile</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Demo Actions -->
+    <section class="demo-actions">
+        <div class="container">
+            <h2>Coba Semua Fitur</h2>
+            <p>Jelajahi website lengkap dan admin panel untuk melihat semua kemampuan</p>
+            <div style="margin-top: 2rem;">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-home"></i>
+                    Buka Website Lengkap
+                </a>
+                <a href="admin/" class="btn btn-secondary">
+                    <i class="fas fa-cog"></i>
+                    Admin Panel
+                </a>
+                <a href="stats.php" class="btn btn-success">
+                    <i class="fas fa-chart-bar"></i>
+                    Lihat Statistik
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-car"></i>
+                        <span>RentalMobil</span>
+                    </div>
+                    <p>Demo website rental mobil dengan fitur lengkap dan desain profesional.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Fitur</h3>
+                    <ul>
+                        <li><a href="#features">Katalog Mobil</a></li>
+                        <li><a href="#features">Chatbot AI</a></li>
+                        <li><a href="#features">WhatsApp Integration</a></li>
+                        <li><a href="#features">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Demo</h3>
+                    <ul>
+                        <li><a href="index.html">Website Lengkap</a></li>
+                        <li><a href="admin/">Admin Panel</a></li>
+                        <li><a href="stats.php">Statistik</a></li>
+                        <li><a href="install.php">Installer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-phone"></i> +62 21-1234-5678</p>
+                        <p><i class="fab fa-whatsapp"></i> +62 812-3456-7890</p>
+                        <p><i class="fas fa-envelope"></i> info@rentalmobil.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RentalMobil Demo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+</body>
+</html>

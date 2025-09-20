@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - Rental Mobil</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .content h2 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .content h3 {
+            color: #374151;
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        .content p {
+            margin-bottom: 1rem;
+            color: #6b7280;
+        }
+        
+        .content ul {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+        
+        .content li {
+            margin-bottom: 0.5rem;
+            color: #6b7280;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .endpoint {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .method {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .method.post {
+            background: #10b981;
+            color: white;
+        }
+        
+        .method.get {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .url {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #1e293b;
+        }
+        
+        .params {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 4px;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .params h4 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .params ul {
+            margin: 0;
+            padding-left: 1rem;
+        }
+        
+        .params li {
+            color: #92400e;
+            font-size: 0.875rem;
+        }
+        
+        .response {
+            background: #f0fdf4;
+            border: 1px solid #10b981;
+            border-radius: 4px;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .response h4 {
+            color: #166534;
+            margin-bottom: 0.5rem;
+        }
+        
+        .error {
+            background: #fef2f2;
+            border: 1px solid #ef4444;
+            border-radius: 4px;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .error h4 {
+            color: #991b1b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .table td {
+            color: #6b7280;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .actions {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: #92400e;
+        }
+        
+        .warning {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-code"></i> API Documentation</h1>
+            <p>Dokumentasi lengkap untuk API website rental mobil</p>
+        </div>
+        
+        <div class="content">
+            <h2>📋 Overview</h2>
+            <p>API untuk website rental mobil menyediakan endpoint untuk chatbot, data mobil, dan informasi lainnya. API menggunakan format JSON dan mendukung CORS untuk semua origin.</p>
+            
+            <div class="success">
+                <strong>Base URL:</strong> <code>http://localhost/rental-mobil/api/</code>
+            </div>
+            
+            <h2>🔌 Endpoints</h2>
+            
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="url">/chatbot.php</span>
+                </div>
+                <p>Mengirim pesan ke chatbot dan mendapatkan respons AI.</p>
+                
+                <div class="params">
+                    <h4>Request Parameters</h4>
+                    <ul>
+                        <li><strong>message</strong> (string, required) - Pesan yang akan dikirim ke chatbot</li>
+                        <li><strong>session_id</strong> (string, required) - ID session untuk tracking percakapan</li>
+                    </ul>
+                </div>
+                
+                <h4>Request Example</h4>
+                <div class="code-block">
+{
+    "message": "Halo, apa saja jenis mobil yang tersedia?",
+    "session_id": "session_1234567890_abcdef"
+}
+                </div>
+                
+                <div class="response">
+                    <h4>Success Response</h4>
+                    <div class="code-block">
+{
+    "response": "Kami menyediakan berbagai jenis mobil seperti MPV, Sedan, SUV, dan Hatchback. Silakan hubungi WhatsApp kami untuk informasi lengkap."
+}
+                    </div>
+                </div>
+                
+                <div class="error">
+                    <h4>Error Response</h4>
+                    <div class="code-block">
+{
+    "error": "Message is required"
+}
+                    </div>
+                </div>
+            </div>
+            
+            <h2>🗄️ Database Schema</h2>
+            
+            <h3>Table: mobil</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>Primary key</td>
+                    </tr>
+                    <tr>
+                        <td>nama</td>
+                        <td>VARCHAR(100)</td>
+                        <td>Nama mobil</td>
+                    </tr>
+                    <tr>
+                        <td>jenis</td>
+                        <td>VARCHAR(50)</td>
+                        <td>Jenis mobil (mpv, sedan, suv, hatchback)</td>
+                    </tr>
+                    <tr>
+                        <td>harga_per_hari</td>
+                        <td>DECIMAL(10,2)</td>
+                        <td>Harga rental per hari</td>
+                    </tr>
+                    <tr>
+                        <td>stok</td>
+                        <td>INT</td>
+                        <td>Jumlah stok</td>
+                    </tr>
+                    <tr>
+                        <td>gambar</td>
+                        <td>VARCHAR(255)</td>
+                        <td>Path gambar</td>
+                    </tr>
+                    <tr>
+                        <td>deskripsi</td>
+                        <td>TEXT</td>
+                        <td>Deskripsi mobil</td>
+                    </tr>
+                    <tr>
+                        <td>fitur</td>
+                        <td>TEXT</td>
+                        <td>Fitur mobil</td>
+                    </tr>
+                    <tr>
+                        <td>status</td>
+                        <td>ENUM</td>
+                        <td>Status (tersedia, tidak_tersedia)</td>
+                    </tr>
+                    <tr>
+                        <td>created_at</td>
+                        <td>TIMESTAMP</td>
+                        <td>Tanggal dibuat</td>
+                    </tr>
+                    <tr>
+                        <td>updated_at</td>
+                        <td>TIMESTAMP</td>
+                        <td>Tanggal diupdate</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Table: pelanggan</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>Primary key</td>
+                    </tr>
+                    <tr>
+                        <td>nama</td>
+                        <td>VARCHAR(100)</td>
+                        <td>Nama pelanggan</td>
+                    </tr>
+                    <tr>
+                        <td>email</td>
+                        <td>VARCHAR(100)</td>
+                        <td>Email pelanggan</td>
+                    </tr>
+                    <tr>
+                        <td>no_telepon</td>
+                        <td>VARCHAR(20)</td>
+                        <td>Nomor telepon</td>
+                    </tr>
+                    <tr>
+                        <td>alamat</td>
+                        <td>TEXT</td>
+                        <td>Alamat pelanggan</td>
+                    </tr>
+                    <tr>
+                        <td>created_at</td>
+                        <td>TIMESTAMP</td>
+                        <td>Tanggal dibuat</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Table: pemesanan</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>Primary key</td>
+                    </tr>
+                    <tr>
+                        <td>id_pelanggan</td>
+                        <td>INT</td>
+                        <td>Foreign key ke pelanggan</td>
+                    </tr>
+                    <tr>
+                        <td>id_mobil</td>
+                        <td>INT</td>
+                        <td>Foreign key ke mobil</td>
+                    </tr>
+                    <tr>
+                        <td>tanggal_mulai</td>
+                        <td>DATE</td>
+                        <td>Tanggal mulai rental</td>
+                    </tr>
+                    <tr>
+                        <td>tanggal_selesai</td>
+                        <td>DATE</td>
+                        <td>Tanggal selesai rental</td>
+                    </tr>
+                    <tr>
+                        <td>durasi_hari</td>
+                        <td>INT</td>
+                        <td>Durasi rental dalam hari</td>
+                    </tr>
+                    <tr>
+                        <td>total_harga</td>
+                        <td>DECIMAL(10,2)</td>
+                        <td>Total harga</td>
+                    </tr>
+                    <tr>
+                        <td>status</td>
+                        <td>ENUM</td>
+                        <td>Status (pending, dikonfirmasi, selesai, dibatalkan)</td>
+                    </tr>
+                    <tr>
+                        <td>created_at</td>
+                        <td>TIMESTAMP</td>
+                        <td>Tanggal dibuat</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Table: chat_history</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>Primary key</td>
+                    </tr>
+                    <tr>
+                        <td>session_id</td>
+                        <td>VARCHAR(100)</td>
+                        <td>ID session chat</td>
+                    </tr>
+                    <tr>
+                        <td>user_message</td>
+                        <td>TEXT</td>
+                        <td>Pesan user</td>
+                    </tr>
+                    <tr>
+                        <td>bot_response</td>
+                        <td>TEXT</td>
+                        <td>Respons bot</td>
+                    </tr>
+                    <tr>
+                        <td>created_at</td>
+                        <td>TIMESTAMP</td>
+                        <td>Tanggal dibuat</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h2>🔒 Error Codes</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>400</td>
+                        <td>Bad Request - Data tidak valid</td>
+                    </tr>
+                    <tr>
+                        <td>500</td>
+                        <td>Internal Server Error - Error database</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h2>⚡ Rate Limiting</h2>
+            <ul>
+                <li>100 requests per minute per IP</li>
+                <li>1000 requests per hour per IP</li>
+            </ul>
+            
+            <h2>🔐 Authentication</h2>
+            <p>Admin panel menggunakan session-based authentication. API endpoint chatbot tidak memerlukan authentication.</p>
+            
+            <h2>🌐 CORS</h2>
+            <p>API mendukung CORS untuk semua origin dengan headers berikut:</p>
+            <div class="code-block">
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization
+            </div>
+            
+            <h2>💻 Examples</h2>
+            
+            <h3>JavaScript</h3>
+            <div class="code-block">
+// Mengirim pesan ke chatbot
+const response = await fetch('/api/chatbot.php', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+        message: 'Halo, apa saja jenis mobil yang tersedia?',
+        session_id: 'session_1234567890_abcdef'
+    })
+});
+
+const data = await response.json();
+console.log(data.response);
+            </div>
+            
+            <h3>PHP</h3>
+            <div class="code-block">
+// Mengirim pesan ke chatbot
+$data = [
+    'message' => 'Halo, apa saja jenis mobil yang tersedia?',
+    'session_id' => 'session_1234567890_abcdef'
+];
+
+$options = [
+    'http' => [
+        'header' => "Content-type: application/json\r\n",
+        'method' => 'POST',
+        'content' => json_encode($data)
+    ]
+];
+
+$context = stream_context_create($options);
+$result = file_get_contents('http://localhost/rental-mobil/api/chatbot.php', false, $context);
+$response = json_decode($result, true);
+echo $response['response'];
+            </div>
+            
+            <h3>cURL</h3>
+            <div class="code-block">
+curl -X POST http://localhost/rental-mobil/api/chatbot.php \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Halo, apa saja jenis mobil yang tersedia?",
+    "session_id": "session_1234567890_abcdef"
+  }'
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="../index.html" class="btn btn-primary">
+                <i class="fas fa-home"></i>
+                Kembali ke Website
+            </a>
+            <a href="../admin/" class="btn btn-secondary">
+                <i class="fas fa-cog"></i>
+                Admin Panel
+            </a>
+        </div>
+    </div>
+</body>
+</html>

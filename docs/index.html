@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi Website Rental Mobil</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+        
+        .nav {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .nav li {
+            margin: 0;
+        }
+        
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #374151;
+            transition: all 0.3s ease;
+        }
+        
+        .nav a:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav a i {
+            font-size: 1.25rem;
+        }
+        
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .content h2 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .content h3 {
+            color: #374151;
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        .content p {
+            margin-bottom: 1rem;
+            color: #6b7280;
+        }
+        
+        .content ul {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+        
+        .content li {
+            margin-bottom: 0.5rem;
+            color: #6b7280;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: #92400e;
+        }
+        
+        .warning {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .actions {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        @media (max-width: 768px) {
+            .nav ul {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-book"></i> Dokumentasi Website</h1>
+            <p>Panduan lengkap untuk menggunakan dan mengelola website rental mobil</p>
+        </div>
+        
+        <nav class="nav">
+            <ul>
+                <li>
+                    <a href="#overview">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Overview</strong>
+                            <small>Pengenalan website</small>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#installation">
+                        <i class="fas fa-download"></i>
+                        <div>
+                            <strong>Instalasi</strong>
+                            <small>Setup dan konfigurasi</small>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#features">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <strong>Fitur</strong>
+                            <small>Fitur lengkap website</small>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#admin">
+                        <i class="fas fa-cog"></i>
+                        <div>
+                            <strong>Admin Panel</strong>
+                            <small>Manajemen website</small>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#api">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <strong>API</strong>
+                            <small>Dokumentasi API</small>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#troubleshooting">
+                        <i class="fas fa-wrench"></i>
+                        <div>
+                            <strong>Troubleshooting</strong>
+                            <small>Pemecahan masalah</small>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="content">
+            <section id="overview">
+                <h2>📋 Overview</h2>
+                <p>Website rental mobil profesional dengan fitur lengkap untuk memudahkan pelanggan dalam memesan dan memilih mobil yang diinginkan.</p>
+                
+                <h3>Teknologi yang Digunakan</h3>
+                <ul>
+                    <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript ES6</li>
+                    <li><strong>Backend:</strong> PHP 7.4+, MySQL 5.7+</li>
+                    <li><strong>Admin Panel:</strong> PHP dengan session management</li>
+                    <li><strong>Chatbot:</strong> Gemini API integration</li>
+                    <li><strong>WhatsApp:</strong> Direct messaging integration</li>
+                    <li><strong>Database:</strong> MySQL dengan 4 tabel utama</li>
+                </ul>
+                
+                <h3>Fitur Utama</h3>
+                <ul>
+                    <li>Desain profesional dan responsif</li>
+                    <li>Katalog mobil interaktif</li>
+                    <li>Integrasi WhatsApp</li>
+                    <li>Chatbot AI dengan Gemini API</li>
+                    <li>Admin panel lengkap</li>
+                    <li>Sistem keamanan terjamin</li>
+                </ul>
+            </section>
+            
+            <section id="installation">
+                <h2>🚀 Instalasi</h2>
+                <p>Ikuti langkah-langkah berikut untuk menginstal website rental mobil:</p>
+                
+                <h3>1. Persyaratan Sistem</h3>
+                <ul>
+                    <li>PHP 7.4 atau lebih tinggi</li>
+                    <li>MySQL 5.7 atau lebih tinggi</li>
+                    <li>Web server (Apache/Nginx)</li>
+                    <li>Extension PHP: PDO, JSON, cURL</li>
+                </ul>
+                
+                <h3>2. Setup Database</h3>
+                <div class="code-block">
+# Import database
+mysql -u root -p < database/rental_mobil.sql
+                </div>
+                
+                <h3>3. Konfigurasi</h3>
+                <div class="code-block">
+# Edit config.php
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'rental_mobil');
+define('DB_USER', 'root');
+define('DB_PASS', 'your_password');
+                </div>
+                
+                <h3>4. Setup Gemini API (Opsional)</h3>
+                <div class="code-block">
+# Edit api/chatbot.php
+$apiKey = 'YOUR_GEMINI_API_KEY';
+                </div>
+                
+                <h3>5. Jalankan Installer</h3>
+                <p>Buka <span class="highlight">install.php</span> di browser untuk setup otomatis.</p>
+                
+                <div class="success">
+                    <strong>✅ Instalasi Selesai!</strong><br>
+                    Website siap digunakan di <code>http://localhost/rental-mobil/</code>
+                </div>
+            </section>
+            
+            <section id="features">
+                <h2>⭐ Fitur</h2>
+                
+                <h3>Frontend Website</h3>
+                <ul>
+                    <li><strong>Desain Profesional:</strong> Gradient background, animasi smooth, layout responsif</li>
+                    <li><strong>Katalog Mobil:</strong> Filter kategori, tampilan stok real-time, modal detail</li>
+                    <li><strong>WhatsApp Integration:</strong> Tombol langsung dengan pesan custom</li>
+                    <li><strong>Chatbot AI:</strong> Menggunakan Gemini API dengan fallback database</li>
+                    <li><strong>Responsive Design:</strong> Optimal di desktop, tablet, dan mobile</li>
+                </ul>
+                
+                <h3>Admin Panel</h3>
+                <ul>
+                    <li><strong>Dashboard:</strong> Statistik lengkap, monitoring real-time</li>
+                    <li><strong>Manajemen Mobil:</strong> CRUD lengkap dengan validasi</li>
+                    <li><strong>Riwayat Chat:</strong> Monitor percakapan chatbot</li>
+                    <li><strong>Sistem Login:</strong> Keamanan dengan session management</li>
+                    <li><strong>Export Data:</strong> Download data dalam format CSV</li>
+                </ul>
+                
+                <h3>Database & API</h3>
+                <ul>
+                    <li><strong>Database MySQL:</strong> 4 tabel utama dengan relasi</li>
+                    <li><strong>API RESTful:</strong> Endpoint untuk chatbot dan data</li>
+                    <li><strong>Keamanan:</strong> SQL injection prevention, XSS protection</li>
+                    <li><strong>Performance:</strong> Query optimization, caching</li>
+                </ul>
+            </section>
+            
+            <section id="admin">
+                <h2>⚙️ Admin Panel</h2>
+                <p>Admin panel dapat diakses di <code>/admin/</code> dengan kredensial default:</p>
+                
+                <div class="code-block">
+Username: admin
+Password: admin123
+                </div>
+                
+                <h3>Fitur Admin Panel</h3>
+                <ul>
+                    <li><strong>Dashboard:</strong> Statistik real-time, quick actions</li>
+                    <li><strong>Kelola Mobil:</strong> Tambah, edit, hapus mobil</li>
+                    <li><strong>Pemesanan:</strong> Lihat dan kelola pemesanan</li>
+                    <li><strong>Pelanggan:</strong> Data customer dan riwayat</li>
+                    <li><strong>Riwayat Chat:</strong> Monitor percakapan chatbot</li>
+                    <li><strong>Laporan:</strong> Statistik dan analisis</li>
+                </ul>
+                
+                <h3>Cara Menggunakan</h3>
+                <ol>
+                    <li>Buka <code>http://localhost/rental-mobil/admin/</code></li>
+                    <li>Login dengan kredensial admin</li>
+                    <li>Jelajahi menu untuk mengelola website</li>
+                    <li>Gunakan filter dan search untuk mencari data</li>
+                </ol>
+            </section>
+            
+            <section id="api">
+                <h2>🔌 API</h2>
+                <p>Website menyediakan API untuk integrasi dengan sistem lain.</p>
+                
+                <h3>Endpoint Chatbot</h3>
+                <div class="code-block">
+POST /api/chatbot.php
+Content-Type: application/json
+
+{
+    "message": "Halo, apa saja jenis mobil yang tersedia?",
+    "session_id": "session_1234567890_abcdef"
+}
+                </div>
+                
+                <h3>Response</h3>
+                <div class="code-block">
+{
+    "response": "Kami menyediakan berbagai jenis mobil seperti MPV, Sedan, SUV, dan Hatchback."
+}
+                </div>
+                
+                <h3>Error Handling</h3>
+                <div class="code-block">
+{
+    "error": "Message is required"
+}
+                </div>
+                
+                <p>Lihat <a href="../api/README.md">dokumentasi API lengkap</a> untuk informasi lebih detail.</p>
+            </section>
+            
+            <section id="troubleshooting">
+                <h2>🔧 Troubleshooting</h2>
+                
+                <h3>Database Connection Error</h3>
+                <div class="warning">
+                    <strong>⚠️ Error:</strong> Database connection failed
+                </div>
+                <p><strong>Solusi:</strong></p>
+                <ul>
+                    <li>Pastikan MySQL server berjalan</li>
+                    <li>Cek konfigurasi database di <code>config.php</code></li>
+                    <li>Pastikan database <code>rental_mobil</code> sudah dibuat</li>
+                    <li>Cek username dan password database</li>
+                </ul>
+                
+                <h3>Chatbot Tidak Berfungsi</h3>
+                <div class="warning">
+                    <strong>⚠️ Error:</strong> Chatbot tidak merespons
+                </div>
+                <p><strong>Solusi:</strong></p>
+                <ul>
+                    <li>Cek API key Gemini di <code>api/chatbot.php</code></li>
+                    <li>Pastikan file <code>api/chatbot.php</code> dapat diakses</li>
+                    <li>Cek error log PHP</li>
+                    <li>Pastikan database terhubung</li>
+                </ul>
+                
+                <h3>Admin Panel Tidak Bisa Login</h3>
+                <div class="warning">
+                    <strong>⚠️ Error:</strong> Login gagal
+                </div>
+                <p><strong>Solusi:</strong></p>
+                <ul>
+                    <li>Gunakan kredensial default: admin / admin123</li>
+                    <li>Pastikan session PHP berjalan</li>
+                    <li>Cek file <code>admin/login.php</code></li>
+                    <li>Pastikan database terhubung</li>
+                </ul>
+                
+                <h3>Gambar Tidak Muncul</h3>
+                <div class="warning">
+                    <strong>⚠️ Error:</strong> Gambar mobil tidak muncul
+                </div>
+                <p><strong>Solusi:</strong></p>
+                <ul>
+                    <li>Upload gambar ke folder <code>assets/images/</code></li>
+                    <li>Pastikan nama file sesuai dengan database</li>
+                    <li>Cek permission folder images</li>
+                    <li>Gunakan format JPG atau PNG</li>
+                </ul>
+            </section>
+        </div>
+        
+        <div class="actions">
+            <a href="../index.html" class="btn btn-primary">
+                <i class="fas fa-home"></i>
+                Kembali ke Website
+            </a>
+            <a href="../admin/" class="btn btn-secondary">
+                <i class="fas fa-cog"></i>
+                Admin Panel
+            </a>
+        </div>
+    </div>
+</body>
+</html>

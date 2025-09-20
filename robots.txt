@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /config/
+Disallow: /database/
+Disallow: *.log
+Disallow: *.sql
+
+Sitemap: http://localhost/rental-mobil/sitemap.xml
